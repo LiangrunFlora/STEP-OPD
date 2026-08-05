@@ -1,0 +1,57 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+.env
+.env.*
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Training / experiment artifacts (do not publish by accident)
+wandb/
+logs/
+outputs/
+evaluation_output/
+qualitative_output/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+*.bin
+
+# Local large assets / data / models
+model/
+models/
+reward_ckpts/
+third_party/
+dataset/
+data/
+checkpoints/
+ckpts/
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Secrets
+*.pem
+*.key
+.git-credentials
+credentials*
+token*
