@@ -1,234 +1,224 @@
+<h1 align="center"> STEP-OPD:<br>Rethinking Output Targets and Internal Dynamics<br>in On-Policy Distillation for Diffusion Models </h1>
+
 <div align="center">
 
-# 🚀 STEP-OPD
-
-### Rethinking Output Targets and Internal Dynamics  
-### in On-Policy Distillation for Diffusion Models
-
-<br>
-
-[![Paper](https://img.shields.io/badge/📄_Paper-Coming_Soon-b31b1b?style=for-the-badge)](#)
-[![Code](https://img.shields.io/badge/💻_Code-Coming_Soon-24292f?style=for-the-badge&logo=github)](https://github.com/LiangrunFlora/STEP-OPD)
-[![License](https://img.shields.io/badge/📜_License-Apache_2.0-blue?style=for-the-badge)](LICENSE)
-[![Model](https://img.shields.io/badge/🎨_Base-SD3.5_Medium-orange?style=for-the-badge)](#)
-
-<br>
-
-<img src="assets/teaser.png" width="90%" alt="Teaser">
-
-<p>
-  <sub>
-    ⬅️ <b>Beyond-teacher</b> target via output extrapolation &nbsp;·&nbsp;
-    ➡️ Unified student covers <b>GenEval / OCR / Preference</b>
-  </sub>
-</p>
+[![arXiv](https://img.shields.io/badge/Paper%20(arXiv)-2608.04887-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2608.04887)
+[![PDF](https://img.shields.io/badge/PDF-Download-red?logo=adobeacrobatreader&logoColor=white)](https://arxiv.org/pdf/2608.04887)
+[![Code](https://img.shields.io/badge/Code-Coming%20Soon-9E95B7?logo=github&logoColor=white)](https://github.com/LiangrunFlora/STEP-OPD)
+[![License](https://img.shields.io/badge/License-Apache%202.0-green.svg)](./LICENSE)
 
 </div>
 
+<p align="center">
+  <b>Qingyan Wei</b>, Guangzhao Li, Xiaobing Tu, Yinggui Wang,<br>
+  Xiantao Zhang, Jinkui Ren, Xiaohong Liu, Linfeng Zhang
+</p>
+
 ---
 
-> ⏳ **Code & checkpoints coming soon** — this repo currently hosts the project page only.
+## Updates
+
+<details open>
+<summary><b>2026-08-05 &nbsp;|&nbsp; Paper Release</b></summary>
+
+- Released the paper on arXiv: **[STEP-OPD: Rethinking Output Targets and Internal Dynamics in On-Policy Distillation for Diffusion Models](https://arxiv.org/abs/2608.04887)**.
+- PDF: [https://arxiv.org/pdf/2608.04887](https://arxiv.org/pdf/2608.04887)
+- Code, configs, and model checkpoints are **coming soon**.
+
+</details>
 
 <details>
-<summary>🇨🇳 <b>中文简介</b></summary>
+<summary><b>Full Update History</b></summary>
 
-<br>
+| Date | Milestone |
+| --- | --- |
+| **2026-08-05** | Paper publicly released on [arXiv (2608.04887)](https://arxiv.org/abs/2608.04887). Project repository created. **Code: coming soon.** |
 
-STEP-OPD 面向扩散 / 流模型的多任务 On-Policy Distillation：
-
-| 组件 | 作用 |
-|:--|:--|
-| 🎯 **输出外推 (OE)** | 用「教师 − 基座」速度差，构造**超越教师**的学习目标 |
-| 🔗 **表征变化对齐 (RCA)** | 对齐相邻 block 表征变化的**方向**与**幅度** |
-
-- GenEval：**0.927 → 0.961**
-- 统一学生在三类能力上均可超过对应单任务教师
-- 代码与权重将尽快开源
+*Future updates (code release, checkpoints, demos, etc.) will be listed here in reverse chronological order.*
 
 </details>
 
 ---
 
-## ✨ Highlights
-
-|  | 内容 |
-|:--|:--|
-| 🎯 **Output Extrapolation** | 从 teacher−base 差分构造 *beyond-teacher* 速度目标 |
-| 🔗 **RCA** | 对齐相邻 block 隐状态变化的 **direction** & **magnitude** |
-| 🧩 **Unified Student** | 同时覆盖构图 / 文字渲染 / 人类偏好 |
-| 📈 **Strong Gains** | DiffusionOPD GenEval **0.927 → 0.961**，并超过单任务教师 |
-
----
-
-## 🧠 Method
-
-<div align="center">
-  <img src="assets/method.png" width="100%" alt="Method overview">
-  <p>
-    <sub>
-      🧊 <b>Left</b>: Representation Change Alignment &nbsp;|&nbsp;
-      🔥 <b>Right</b>: Task-specific Output Extrapolation
-    </sub>
-  </p>
-</div>
-
-<br>
-
-### 🎯 Output Extrapolation (OE)
-
-```text
-ṽ  =  v_T  +  α · (v_T − v_B)
-```
-
-| α | 含义 |
-|:--:|:--|
-| `α = 0` | 退化为标准 OPD（teacher matching） |
-| `α > 0` | 目标沿 base→teacher 方向**外推** |
-
-**主实验系数：** `α_G = 0.01` · `α_O = 0.06` · `α_A = 0.20`
-
-<br>
-
-### 🔗 Representation Change Alignment (RCA)
-
-- 对齐相邻 Transformer block 的 `Δh`：**方向**（token-wise RMS-norm MSE）+ **幅度**（log-RMS）
-- 总损失：
-
-```text
-L  =  L_out  +  λ_h · L_hidden
-```
-
-`λ_h = 0.005` · magnitude weight `β = 0.1`
-
----
-
-## 📊 Results
-
 <p align="center">
-  <sub>⚙️ SD3.5-Medium · 512×512 · 与 DiffusionOPD 相同评测协议</sub>
+  <img src="./assets/teaser.png" alt="Figure 1: Motivation and overview of STEP-OPD" width="92%">
+</p>
+<p align="center">
+  <em>Figure 1. Motivation and overview of STEP-OPD. Output extrapolation enables beyond-teacher learning, representation change alignment improves internal capability transfer, and the unified student achieves the strongest overall multi-task profile.</em>
 </p>
 
-### 🏆 Main Comparison
+---
 
-| Method | GenEval ↑ | OCR ↑ | PickScore ↑ | Aes. ↑ | HPS ↑ | ImgRwd ↑ |
-|:--|--:|--:|--:|--:|--:|--:|
-| GenEval Teacher | 0.935 | 0.401 | 22.07 | 5.25 | 0.249 | 0.61 |
-| OCR Teacher | 0.527 | 0.938 | 22.28 | 5.26 | 0.272 | 0.92 |
-| Aes Teacher | 0.486 | 0.576 | 24.03 | 6.22 | 0.346 | 1.50 |
-| DanceOPD | 0.916 | 0.943 | 23.84 | 6.16 | 0.328 | 1.42 |
-| **+ STEP-OPD** | 0.944 | **0.957** | 23.99 | 6.30 | 0.344 | 1.52 |
-| DiffusionOPD | 0.927 | 0.941 | 23.94 | 6.21 | 0.340 | 1.50 |
-| **+ STEP-OPD (Ours)** | **0.961** | 0.946 | **24.05** | **6.32** | **0.349** | **1.53** |
+## Overview
 
-<div align="center">
-  <img src="assets/radar.png" width="52%" alt="Capability radar">
-  <p><sub>🕸️ 能力雷达：STEP-OPD（红）在六项指标上更均衡且更强</sub></p>
-</div>
+**STEP-OPD** is an on-policy distillation (OPD) framework for multi-task diffusion and flow alignment. Existing OPD methods mainly match the teacher's **output velocity**, so the teacher becomes the upper bound of the learning objective, while the student's **block-wise representation evolution** remains underconstrained.
 
-<br>
+We address both issues with two complementary components:
 
-### 🔬 Ablation
+| Component | What it does | Why it helps |
+| --- | --- | --- |
+| **Output Extrapolation (OE)** | Builds a beyond-teacher velocity target along the base-to-teacher improvement direction | Enables the student to learn *past* teacher matching |
+| **Representation Change Alignment (RCA)** | Aligns the direction and magnitude of inter-block hidden-state changes | Transfers capabilities that develop progressively across layers |
 
-| Setting | GenEval | OCR | PickScore | Aes. | HPS | ImgRwd |
-|:--|--:|--:|--:|--:|--:|--:|
-| DiffusionOPD | 0.927 | 0.941 | 23.94 | 6.21 | 0.340 | 1.50 |
-| + RCA only | 0.959 | 0.944 | 23.98 | 6.22 | 0.343 | 1.52 |
-| + OE only | 0.957 | 0.943 | 24.05 | 6.31 | 0.348 | 1.53 |
-| **+ OE + RCA** | **0.961** | **0.946** | **24.05** | **6.32** | **0.349** | **1.53** |
+**Key properties**
 
-| 组件 | 主要收益 |
-|:--|:--|
-| 🔗 **RCA** | 构图对齐 / 文字渲染 |
-| 🎯 **OE** | 偏好指标 & beyond-teacher |
-| ⚡ **Both** | 全面最优 |
-
-<div align="center">
-  <img src="assets/rca_gap.png" width="88%" alt="RCA gap analysis">
-  <p>
-    <sub>
-      📉 RCA 显著缩小 student–teacher 表征变化差距
-      （median ↓ <b>96% / 74% / 64%</b> on GenEval / OCR / Aesthetic）
-    </sub>
-  </p>
-</div>
+- **Beyond-teacher learning.** Instead of treating each task teacher as the final target, STEP-OPD uses the velocity difference between the task teacher and the shared base model as an improvement direction, and adds a scaled version of this difference to the teacher velocity.
+- **Internal dynamics supervision.** We align the direction and magnitude of representation changes between consecutive Transformer blocks in the student and teacher, so the student learns *how* representations are progressively transformed.
+- **OPD-framework agnostic.** STEP-OPD can be plugged into representative OPD frameworks such as [DiffusionOPD](https://github.com/ali-vilab/DiffusionOPD) and [DanceOPD](https://github.com/worldbench/DanceOPD).
+- **Strong multi-domain results.** On compositional alignment (GenEval), text rendering (OCR), and human preference, STEP-OPD consistently improves standard OPD and can surpass the corresponding single-task teachers.
 
 ---
 
-## 🖼️ Qualitative Results
+## Method
+
+STEP-OPD keeps the standard on-policy recipe: the student rolls out its own denoising trajectory, and the routed teacher is queried at student-visited states. On top of this trajectory, we introduce two objectives.
 
 <p align="center">
-  <sub>
-    列从左到右：
-    <b>SD3.5-M</b> → GenEval T. → OCR T. → Aes T. → DiffusionOPD →
-    <b style="color:#c0392b">STEP-OPD</b>
-  </sub>
+  <img src="./assets/method_overview.png" alt="Figure 2: Overview of STEP-OPD" width="96%">
 </p>
 
-### Part 1 · 📝 Text Rendering & Composition
+### 1. Task-Specific Output Extrapolation
 
-<div align="center">
-  <img src="assets/qualitative_part1.jpg" width="100%" alt="Qualitative part 1">
-</div>
+For task \(k\), let \(v_{T_k}\) and \(v_B\) be the velocity predictions of the task teacher and the shared base model at the same on-policy state. The extrapolated target is:
 
-<br>
+\[
+\tilde{v}_{k}
+=
+v_{T_k}
++
+\alpha_k
+\bigl(v_{T_k}-v_B\bigr)
+=
+v_B
++
+(1+\alpha_k)\bigl(v_{T_k}-v_B\bigr)
+\]
 
-### Part 2 · 🎨 Preference & Visual Quality
+- \(\alpha_k = 0\) recovers standard OPD (teacher matching).
+- \(\alpha_k > 0\) moves the target **beyond the teacher** along the base-to-teacher direction.
+- We use **task-specific** coefficients (e.g., GenEval / OCR / Aesthetic) with a short linear warm-up, so the student first learns the teacher field before aggressive extrapolation.
 
-<div align="center">
-  <img src="assets/qualitative_part2.jpg" width="100%" alt="Qualitative part 2">
-</div>
+### 2. Intermediate Representation Change Alignment
+
+Output matching only constrains the final velocity. For adjacent block pairs \(p = (l_0, l_1)\), we define the inter-layer representation change:
+
+\[
+\Delta h^{p}_{M}
+=
+h^{l_1}_{M} - h^{l_0}_{M},
+\quad
+M \in \{S_\theta, T_k\}
+\]
+
+and align both the **direction** (token-wise normalized MSE) and the **magnitude** of \(\Delta h\) between student and teacher. This transfers compositional and text-rendering capabilities that must be built progressively across blocks.
+
+### Training Recipe (High Level)
+
+1. Start from a shared base diffusion / flow model (e.g., SD3.5-Medium) and task-specialized teachers (GenEval / OCR / Aesthetic).
+2. Roll out the current student on multi-task prompts to obtain on-policy states.
+3. Query the routed teacher (and frozen base) at selected states.
+4. Optimize the student with **output extrapolation loss + representation change alignment**, while keeping teachers and base frozen (typically LoRA-only student updates).
 
 ---
 
-## 🛠️ Code Release
+## Main Results
 
-| 状态 | 说明 |
-|:--|:--|
-| 🚧 **Coming Soon** | 训练 / 评测代码与 checkpoint 将在本仓库开源 |
+All results below are reported at \(512 \times 512\). STEP-OPD improves both DanceOPD and DiffusionOPD, and the DiffusionOPD-based variant further surpasses the corresponding single-task teachers.
 
-**计划包含：**
-- 🏋️ STEP-OPD training on SD3.5-M (LoRA)
-- 📏 Eval：GenEval · OCR · PickScore · Aesthetic · HPSv2.1 · ImageReward
-- ⚙️ Configs for DiffusionOPD / DanceOPD + STEP-OPD
+### Quantitative Comparison
 
-```bash
-# after release
-git clone https://github.com/LiangrunFlora/STEP-OPD.git
-cd STEP-OPD && pip install -e .
-```
+| Model | GenEval ↑ | OCR ↑ | PickScore ↑ | Aesthetic ↑ | HPSv2.1 ↑ | ImageReward ↑ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| SD3.5-M + CFG | 0.525 | 0.559 | 22.398 | 5.389 | 0.280 | 0.853 |
+| GenEval Teacher | 0.935 | 0.401 | 22.069 | 5.247 | 0.249 | 0.614 |
+| OCR Teacher | 0.527 | 0.938 | 22.282 | 5.256 | 0.272 | 0.918 |
+| Aesthetic Teacher | 0.486 | 0.576 | 24.031 | 6.220 | 0.346 | 1.504 |
+| Flow-GRPO | 0.943 | 0.924 | 23.500 | 5.922 | 0.321 | 1.346 |
+| DiffusionNFT | 0.940 | 0.910 | 23.800 | 6.010 | 0.331 | 1.490 |
+| DanceOPD | 0.916 | 0.943 | 23.836 | 6.159 | 0.328 | 1.423 |
+| **+ STEP-OPD (Ours)** | **0.944** | **0.957** | **23.994** | **6.297** | **0.344** | **1.518** |
+| DiffusionOPD | 0.927 | 0.941 | 23.941 | 6.208 | 0.340 | 1.503 |
+| **+ STEP-OPD (Ours)** | **0.961** | **0.946** | **24.053** | **6.321** | **0.349** | **1.533** |
+
+**Highlights**
+
+- DiffusionOPD → STEP-OPD: GenEval **0.927 → 0.961**, with gains on OCR and all preference metrics.
+- The unified student surpasses the corresponding single-task teachers on **all three** capability groups.
+- Compatible with multiple OPD backends (DanceOPD / DiffusionOPD).
+
+### Component Ablation (on DiffusionOPD)
+
+| Model | GenEval ↑ | OCR ↑ | PickScore ↑ | Aesthetic ↑ | HPSv2.1 ↑ | ImageReward ↑ |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| DiffusionOPD | 0.927 | 0.941 | 23.941 | 6.208 | 0.340 | 1.503 |
+| + RCA | 0.959 | 0.944 | 23.980 | 6.217 | 0.343 | 1.516 |
+| + OE | 0.957 | 0.943 | 24.046 | 6.312 | 0.348 | 1.530 |
+| **+ STEP-OPD (OE + RCA)** | **0.961** | **0.946** | **24.053** | **6.321** | **0.349** | **1.533** |
+
+- **RCA** mainly boosts compositional alignment and text rendering (GenEval, OCR).
+- **OE** contributes larger gains on preference metrics while also improving GenEval / OCR.
+- Combining both yields the strongest overall student.
+
+### Qualitative Comparison
+
+<p align="center">
+  <img src="./assets/qualitative.png" alt="Figure 3: Qualitative comparison" width="98%">
+</p>
+<p align="center">
+  <em>Compared with the base model, task teachers, and DiffusionOPD, STEP-OPD better consolidates prompt adherence, text rendering, and visual quality.</em>
+</p>
 
 ---
 
-## 📚 Citation
+## Code and Models
+
+> **Coming Soon**
+>
+> We are preparing the training and evaluation code, configs, and checkpoints for public release.
+> This repository currently hosts the project README and paper links. Please stay tuned.
+
+**Planned release items**
+
+- [ ] Training code for STEP-OPD (Output Extrapolation + Representation Change Alignment)
+- [ ] Evaluation scripts (GenEval / OCR / preference metrics)
+- [ ] Configs for multi-teacher distillation on SD3.5-Medium
+- [ ] Student checkpoints and reproduction instructions
+
+If you need early access for research collaboration, feel free to open an issue or contact the authors.
+
+---
+
+## Citation
+
+If you find this work useful, please cite:
 
 ```bibtex
-@article{step-opd,
-  title  = {STEP-OPD: Rethinking Output Targets and Internal Dynamics
-            in On-Policy Distillation for Diffusion Models},
-  author = {Anonymous},
-  year   = {2026},
-  note   = {Under review}
+@article{wei2026stepopd,
+  title   = {STEP-OPD: Rethinking Output Targets and Internal Dynamics in On-Policy Distillation for Diffusion Models},
+  author  = {Wei, Qingyan and Li, Guangzhao and Tu, Xiaobing and Wang, Yinggui and Zhang, Xiantao and Ren, Jinkui and Liu, Xiaohong and Zhang, Linfeng},
+  journal = {arXiv preprint arXiv:2608.04887},
+  year    = {2026}
 }
 ```
 
 ---
 
-<div align="center">
+## Acknowledgement
 
-### 🔗 Related Work
+Our work is built upon and inspired by the open-source community around diffusion / flow post-training and on-policy distillation, including:
 
-[DiffusionOPD](https://github.com/ali-vilab/DiffusionOPD)
-· DanceOPD
-· Flow-OPD
-· Flow-GRPO
-· DiffusionNFT
+- [DiffusionOPD](https://github.com/ali-vilab/DiffusionOPD) — a unified perspective of on-policy distillation in diffusion models
+- [Flow-GRPO](https://github.com/yifan123/flow_grpo) — online RL for flow matching models
+- [DanceOPD](https://github.com/worldbench/DanceOPD) — on-policy generative field distillation
+- [DiffusionNFT](https://github.com/NVlabs/DiffusionNFT) — online diffusion reinforcement with the forward process
 
-<br>
+We thank the authors of these projects for releasing high-quality codebases and models that make research in this area possible.
 
-**📜 License:** [Apache 2.0](LICENSE)
+---
 
-<br>
+## Contact
 
-⭐ **Star this repo** if you find STEP-OPD useful — code is on the way!
+- Paper: [https://arxiv.org/abs/2608.04887](https://arxiv.org/abs/2608.04887)
+- Code (coming soon): [https://github.com/LiangrunFlora/STEP-OPD](https://github.com/LiangrunFlora/STEP-OPD)
 
-</div>
+If you find STEP-OPD helpful, please consider starring this repository and citing our paper. Future updates will be posted in the [Updates](#updates) section above.
