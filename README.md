@@ -79,19 +79,11 @@ We introduce two complementary components:
 Treat the teacher–base velocity gap as an improvement direction and move the target beyond the teacher:
 
 $$
-\tilde{\mathbf{v}}_{k,i}(s)
-=
-\mathbf{v}_{T_k,i}
-+
-\alpha_k(s)\,(\mathbf{v}_{T_k,i}-\mathbf{v}_{B,i})
-=
-\mathbf{v}_{B,i}
-+
-\bigl(1+\alpha_k(s)\bigr)\,(\mathbf{v}_{T_k,i}-\mathbf{v}_{B,i})
+\tilde{\mathbf{v}}_{k,i}(s)=\mathbf{v}_{T_k,i}+\alpha_k(s)\,(\mathbf{v}_{T_k,i}-\mathbf{v}_{B,i})=\mathbf{v}_{B,i}+(1+\alpha_k(s))\,(\mathbf{v}_{T_k,i}-\mathbf{v}_{B,i})
 $$
 
-- $\alpha=0$ recovers standard OPD
-- $\alpha>0$ enables **beyond-teacher** learning
+- $\alpha = 0$ recovers standard OPD
+- $\alpha > 0$ enables **beyond-teacher** learning
 - Task-specific coefficients with a short warm-up (main setting: $\alpha_G=0.01$, $\alpha_O=0.06$, $\alpha_A=0.20$)
 
 ### 🔗 Representation Change Alignment
@@ -99,13 +91,7 @@ $$
 Align how representations evolve across adjacent Transformer blocks. For an adjacent block pair $p=(\ell_0,\ell_1)$:
 
 $$
-\Delta\mathbf{h}^{p}_{M,i}
-=
-\mathbf{h}^{\ell_1}_{M,i}
--
-\mathbf{h}^{\ell_0}_{M,i},
-\qquad
-M\in\{S_\theta,T_k\}
+\Delta\mathbf{h}^{p}_{M,i}=\mathbf{h}^{\ell_1}_{M,i}-\mathbf{h}^{\ell_0}_{M,i},\quad M\in\{S_\theta,T_k\}
 $$
 
 We match both the **direction** and **magnitude** of $\Delta\mathbf{h}$ between student and teacher, so the student learns progressive internal transformations rather than only the final velocity.
