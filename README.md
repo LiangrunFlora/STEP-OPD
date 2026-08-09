@@ -74,6 +74,8 @@ We introduce two complementary components:
   <em>Figure 2. Overview of STEP-OPD. Left: Representation Change Alignment aligns the direction and magnitude of hidden-state changes across selected adjacent blocks. Right: Task-Specific Output Extrapolation constructs a beyond-teacher velocity target along the teacher–base improvement direction.</em>
 </p>
 
+---
+
 ### 🎯 Output Extrapolation
 
 Treat the teacher–base velocity gap as an improvement direction and move the target beyond the teacher:
@@ -85,6 +87,8 @@ $$
 - $\alpha = 0$ recovers standard OPD
 - $\alpha > 0$ enables **beyond-teacher** learning
 - Task-specific coefficients with a short warm-up (main setting: $\alpha_G=0.01$, $\alpha_O=0.06$, $\alpha_A=0.20$)
+
+---
 
 ### 🔗 Representation Change Alignment
 
