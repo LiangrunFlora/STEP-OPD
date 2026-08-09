@@ -78,23 +78,37 @@ We introduce two complementary components:
 
 Treat the teacher–base velocity gap as an improvement direction and move the target beyond the teacher:
 
-<p align="center">
-  <img src="./assets/formula_oe.png" alt="Output Extrapolation formula" width="72%">
-</p>
+$$
+\tilde{\mathbf{v}}_{k,i}(s)
+=
+\mathbf{v}_{T_k,i}
++
+\alpha_k(s)\,(\mathbf{v}_{T_k,i}-\mathbf{v}_{B,i})
+=
+\mathbf{v}_{B,i}
++
+\bigl(1+\alpha_k(s)\bigr)\,(\mathbf{v}_{T_k,i}-\mathbf{v}_{B,i})
+$$
 
-- `α = 0` recovers standard OPD
-- `α > 0` enables **beyond-teacher** learning
-- Task-specific coefficients with a short warm-up (main setting: `α_G=0.01`, `α_O=0.06`, `α_A=0.20`)
+- $\alpha=0$ recovers standard OPD
+- $\alpha>0$ enables **beyond-teacher** learning
+- Task-specific coefficients with a short warm-up (main setting: $\alpha_G=0.01$, $\alpha_O=0.06$, $\alpha_A=0.20$)
 
 ### 🔗 Representation Change Alignment
 
-Align how representations evolve across adjacent Transformer blocks:
+Align how representations evolve across adjacent Transformer blocks. For an adjacent block pair $p=(\ell_0,\ell_1)$:
 
-<p align="center">
-  <img src="./assets/formula_rca.png" alt="Representation Change Alignment formula" width="68%">
-</p>
+$$
+\Delta\mathbf{h}^{p}_{M,i}
+=
+\mathbf{h}^{\ell_1}_{M,i}
+-
+\mathbf{h}^{\ell_0}_{M,i},
+\qquad
+M\in\{S_\theta,T_k\}
+$$
 
-We match both the **direction** and **magnitude** of `Δh` between student and teacher, so the student learns progressive internal transformations rather than only the final velocity.
+We match both the **direction** and **magnitude** of $\Delta\mathbf{h}$ between student and teacher, so the student learns progressive internal transformations rather than only the final velocity.
 
 ---
 
@@ -139,11 +153,11 @@ Planned release:
 ## 📚 Citation
 
 ```bibtex
-@article{wei2026stepopd,
-  title   = {STEP-OPD: Rethinking Output Targets and Internal Dynamics in On-Policy Distillation for Diffusion Models},
-  author  = {Wei, Qingyan and Li, Guangzhao and Tu, Xiaobing and Wang, Yinggui and Zhang, Xiantao and Ren, Jinkui and Liu, Xiaohong and Zhang, Linfeng},
-  journal = {arXiv preprint arXiv:2608.04887},
-  year    = {2026}
+@article{wei2026step,
+  title={STEP-OPD: Rethinking Output Targets and Internal Dynamics in On-Policy Distillation for Diffusion Models},
+  author={Wei, Qingyan and Li, Guangzhao and Tu, Xiaobing and Wang, Yinggui and Zhang, Xiantao and Ren, Jinkui and Liu, Xiaohong and Zhang, Linfeng},
+  journal={arXiv preprint arXiv:2608.04887},
+  year={2026}
 }
 ```
 
@@ -156,6 +170,14 @@ Built upon and inspired by:
 [Flow-GRPO](https://github.com/yifan123/flow_grpo) ·
 [DanceOPD](https://github.com/worldbench/DanceOPD) ·
 [DiffusionNFT](https://github.com/NVlabs/DiffusionNFT)
+
+---
+
+## 📬 Contact
+
+Feel free to reach out for discussion or collaboration:
+
+📧 **[qingyanwei@sjtu.edu.cn](mailto:qingyanwei@sjtu.edu.cn)**
 
 ---
 
