@@ -1,5 +1,4 @@
-<h1 align="center">✨ STEP-OPD</h1>
-<p align="center"><b>Rethinking Output Targets and Internal Dynamics<br>in On-Policy Distillation for Diffusion Models</b></p>
+<h1 align="center">✨ STEP-OPD:<br>Rethinking Output Targets and Internal Dynamics<br>in On-Policy Distillation for Diffusion Models</h1>
 
 <p align="center">
   <a href="https://arxiv.org/abs/2608.04887"><img src="https://img.shields.io/badge/arXiv-2608.04887-b31b1b?logo=arxiv&logoColor=white" alt="arXiv"></a>
