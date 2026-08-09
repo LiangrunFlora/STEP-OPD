@@ -38,9 +38,11 @@
 ---
 
 <p align="center">
-  <img src="./assets/teaser.png" alt="STEP-OPD teaser" width="92%">
+  <img src="./assets/teaser.png" alt="Figure 1: Motivation and overview of STEP-OPD" width="92%">
 </p>
-<p align="center"><sub>🎯 Beyond-teacher targets via output extrapolation · 🔗 Internal dynamics via representation change alignment · 🏆 Strong multi-task consolidation</sub></p>
+<p align="center">
+  <em>Figure 1. Motivation and overview of STEP-OPD. Output extrapolation enables beyond-teacher learning, representation change alignment improves internal capability transfer, and the unified student achieves the strongest overall multi-task profile.</em>
+</p>
 
 ---
 
@@ -66,9 +68,11 @@ We introduce two complementary components:
 ## 🧠 Method
 
 <p align="center">
-  <img src="./assets/method_overview.png" alt="STEP-OPD method overview" width="96%">
+  <img src="./assets/method_overview.png" alt="Figure 2: Overview of STEP-OPD" width="96%">
 </p>
-<p align="center"><sub>Left: Representation Change Alignment · Right: Task-specific Output Extrapolation</sub></p>
+<p align="center">
+  <em>Figure 2. Overview of STEP-OPD. Left: Representation Change Alignment aligns the direction and magnitude of hidden-state changes across selected adjacent blocks. Right: Task-Specific Output Extrapolation constructs a beyond-teacher velocity target along the teacher–base improvement direction.</em>
+</p>
 
 ### 🎯 Output Extrapolation
 
@@ -110,25 +114,14 @@ All numbers at `512×512`. STEP-OPD improves both DanceOPD and DiffusionOPD, and
 | DiffusionOPD | 0.927 | 0.941 | 23.941 | 6.208 | 0.340 | 1.503 |
 | **+ STEP-OPD (Ours)** | **0.961** | **0.946** | **24.053** | **6.321** | **0.349** | **1.533** |
 
-### Ablation
-
-| Setting | GenEval | OCR | PickScore | Aesthetic | HPSv2.1 | ImgRwd |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| DiffusionOPD | 0.927 | 0.941 | 23.941 | 6.208 | 0.340 | 1.503 |
-| + RCA | 0.959 | 0.944 | 23.980 | 6.217 | 0.343 | 1.516 |
-| + OE | 0.957 | 0.943 | 24.046 | 6.312 | 0.348 | 1.530 |
-| **+ OE + RCA** | **0.961** | **0.946** | **24.053** | **6.321** | **0.349** | **1.533** |
-
-- 🔗 **RCA** helps composition & text rendering
-- 🎯 **OE** drives preference gains and beyond-teacher behavior
-- ⚡ **Both** give the best overall student
-
 ### Qualitative
 
 <p align="center">
   <img src="./assets/qualitative.png" alt="Qualitative comparison" width="98%">
 </p>
-<p align="center"><sub>Columns: SD3.5-M → GenEval T. → OCR T. → Aesthetic T. → DiffusionOPD → <b>STEP-OPD</b></sub></p>
+<p align="center">
+  <em>Compared with the base model, task teachers, and DiffusionOPD, STEP-OPD better consolidates prompt adherence, text rendering, and visual quality.</em>
+</p>
 
 ---
 
