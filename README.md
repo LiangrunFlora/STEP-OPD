@@ -79,9 +79,9 @@ We introduce two complementary components:
 
 Each teacher is post-trained from the same base model, so the teacher–base discrepancy can be interpreted as an implicit task reward. Amplifying this reward by $1+\alpha_k$ gives a closed-form velocity target beyond the teacher:
 
-$$
+```math
 \tilde{\mathbf{v}}_{k,i}(s)=\mathbf{v}_{T_k,i}+\alpha_k(s)\,(\mathbf{v}_{T_k,i}-\mathbf{v}_{B,i})=\mathbf{v}_{B,i}+(1+\alpha_k(s))\,(\mathbf{v}_{T_k,i}-\mathbf{v}_{B,i})
-$$
+```
 
 - $\alpha_k = 0$ recovers standard OPD
 - $\alpha_k > 0$ enables **beyond-teacher** learning
@@ -93,9 +93,9 @@ $$
 
 Align how representations evolve across adjacent Transformer blocks. For an adjacent block pair $p=(\ell_0,\ell_1)$:
 
-$$
+```math
 \Delta\mathbf{h}^{p}_{M,i}=\mathbf{h}^{\ell_1}_{M,i}-\mathbf{h}^{\ell_0}_{M,i},\quad M\in\{S_\theta,T_k\}
-$$
+```
 
 We match both the **direction** and **magnitude** of $\Delta\mathbf{h}$ between student and teacher, so the student learns progressive internal transformations rather than only the final velocity. The alignment covers all 24 Transformer blocks of SD3.5-M with 12 adjacent block pairs, and the internal targets are not extrapolated.
 
