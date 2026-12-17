@@ -40,21 +40,21 @@
   <img src="./assets/teaser.png" alt="Figure 1: Motivation and overview of STEP-OPD" width="92%">
 </p>
 <p align="center">
-  <em>Figure 1. Motivation and overview of STEP-OPD. Output extrapolation enables beyond-teacher learning, representation change alignment improves internal capability transfer, and the unified student achieves the strongest overall multi-task profile.</em>
+  <em>Figure 1. Motivation and overview of STEP-OPD. Upper left: standard OPD is minimized at exact teacher matching, whereas output extrapolation amplifies the implicit reward of post-training and shifts the minimizer beyond the teacher. Lower left: representation change alignment improves GenEval and OCR without changing the output supervision target. Right: STEP-OPD achieves the strongest overall performance across compositional alignment, text rendering, and human preference.</em>
 </p>
 
 ---
 
 ## 💡 Overview
 
-**STEP-OPD** improves on-policy distillation (OPD) for multi-task diffusion / flow alignment. Standard OPD only matches the teacher velocity, so the teacher becomes the learning upper bound, and the student's block-wise representation evolution is underconstrained.
+**STEP-OPD** improves on-policy distillation (OPD) for multi-task diffusion / flow alignment. Standard OPD only matches the teacher velocity, so the teacher becomes the upper limit of the training target, and the student's blockwise representation evolution is left underconstrained.
 
 We introduce two complementary components:
 
 | | Component | Idea |
 | --- | --- | --- |
-| 🎯 | **Output Extrapolation (OE)** | Extrapolate along the base → teacher direction to build a **beyond-teacher** target |
-| 🔗 | **Representation Change Alignment (RCA)** | Align **direction & magnitude** of inter-block hidden-state changes |
+| 🎯 | **Output Extrapolation (OE)** | Interpret the teacher–base discrepancy as an **implicit reward** and amplify it to derive a **beyond-teacher** velocity target |
+| 🔗 | **Representation Change Alignment (RCA)** | Align the **direction & magnitude** of inter-block hidden-state changes between student and teacher |
 
 **What you get**
 - Beyond-teacher learning on the student's own trajectory
@@ -70,22 +70,22 @@ We introduce two complementary components:
   <img src="./assets/method_overview.png" alt="Figure 2: Overview of STEP-OPD" width="96%">
 </p>
 <p align="center">
-  <em>Figure 2. Overview of STEP-OPD. Left: Representation Change Alignment aligns the direction and magnitude of hidden-state changes across selected adjacent blocks. Right: Task-Specific Output Extrapolation constructs a beyond-teacher velocity target along the teacher–base improvement direction.</em>
+  <em>Figure 2. Overview of STEP-OPD. Left: the student generates an on-policy trajectory, and the frozen base model, the task-routed teacher, and the student are evaluated at the same queried state. Middle: Representation Change Alignment aligns the direction and magnitude of hidden-state changes for each adjacent block pair. Right: Task-Specific Output Extrapolation amplifies the implicit reward reflected by the teacher–base velocity difference, yielding a target beyond the teacher.</em>
 </p>
 
 ---
 
 ### 🎯 Output Extrapolation
 
-Treat the teacher–base velocity gap as an improvement direction and move the target beyond the teacher:
+Each teacher is post-trained from the same base model, so the teacher–base discrepancy can be interpreted as an implicit task reward. Amplifying this reward by $1+\alpha_k$ gives a closed-form velocity target beyond the teacher:
 
 $$
 \tilde{\mathbf{v}}_{k,i}(s)=\mathbf{v}_{T_k,i}+\alpha_k(s)\,(\mathbf{v}_{T_k,i}-\mathbf{v}_{B,i})=\mathbf{v}_{B,i}+(1+\alpha_k(s))\,(\mathbf{v}_{T_k,i}-\mathbf{v}_{B,i})
 $$
 
-- $\alpha = 0$ recovers standard OPD
-- $\alpha > 0$ enables **beyond-teacher** learning
-- Task-specific coefficients with a short warm-up (main setting: $\alpha_G=0.01$, $\alpha_O=0.06$, $\alpha_A=0.20$)
+- $\alpha_k = 0$ recovers standard OPD
+- $\alpha_k > 0$ enables **beyond-teacher** learning
+- Task-specific coefficients with a short linear warm-up (main setting: $\alpha_G=0.01$, $\alpha_O=0.06$, $\alpha_A=0.20$)
 
 ---
 
@@ -97,13 +97,13 @@ $$
 \Delta\mathbf{h}^{p}_{M,i}=\mathbf{h}^{\ell_1}_{M,i}-\mathbf{h}^{\ell_0}_{M,i},\quad M\in\{S_\theta,T_k\}
 $$
 
-We match both the **direction** and **magnitude** of $\Delta\mathbf{h}$ between student and teacher, so the student learns progressive internal transformations rather than only the final velocity.
+We match both the **direction** and **magnitude** of $\Delta\mathbf{h}$ between student and teacher, so the student learns progressive internal transformations rather than only the final velocity. The alignment covers all 24 Transformer blocks of SD3.5-M with 12 adjacent block pairs, and the internal targets are not extrapolated.
 
 ---
 
 ## 📊 Results
 
-All numbers at `512×512`. STEP-OPD improves both DanceOPD and DiffusionOPD, and can surpass single-task teachers.
+All numbers at `512×512`. STEP-OPD consistently improves both DanceOPD and DiffusionOPD. Built on DiffusionOPD, it further surpasses every single-task teacher on its own task.
 
 ### Main Comparison
 
@@ -123,7 +123,7 @@ All numbers at `512×512`. STEP-OPD improves both DanceOPD and DiffusionOPD, and
   <img src="./assets/qualitative.png" alt="Qualitative comparison" width="98%">
 </p>
 <p align="center">
-  <em>Compared with the base model, task teachers, and DiffusionOPD, STEP-OPD better consolidates prompt adherence, text rendering, and visual quality.</em>
+  <em>Qualitative comparison of SD3.5-M, task-specific teachers, DiffusionOPD, and STEP-OPD. Each row uses the same prompt and random seed. STEP-OPD (blue frames) achieves more accurate prompt adherence and text rendering while maintaining strong visual quality.</em>
 </p>
 
 ---
